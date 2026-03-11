@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 min-h-screen p-10">
+
+<h1 class="text-4xl font-bold text-center mb-10 text-gray-800">
+🎓 Student Management
+</h1>
+
+<!-- Search -->
+<form method="GET" class="mb-10 flex gap-2 max-w-xl mx-auto">
+
+<input type="text" name="search"
+placeholder="Search student..."
+class="border p-3 rounded-lg w-full shadow-sm focus:ring-2 focus:ring-blue-400">
+
+<button type="submit"
+class="bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600 transition">
+Search
+</button>
+
+</form>
+
+<!-- Students Grid -->
+
+<div class="grid md:grid-cols-3 gap-8">
+
+{% for student in student_data %}
+
+<div class="bg-white shadow-xl rounded-xl p-6 text-center transform hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+
+<!-- Profile Image -->
+ {% if student.photo %}
+    <img src="{{ student.photo.url }}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+{% else %}
+    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+        <i class="fa-solid fa-user text-gray-400 text-3xl"></i>
+    </div>
+{% endif %}
+
+<h2 class="text-xl font-semibold text-gray-800">{{ student.name }}</h2>
+
+<p class="text-gray-600 mt-2">
+<i class="fa-solid fa-envelope text-blue-500 mr-2"></i>
+{{ student.email }}
+</p>
+
+<p class="text-gray-600 mb-4">
+<i class="fa-solid fa-phone text-green-500 mr-2"></i>
+{{ student.phone_number }}
+</p>
+
+<div class="flex justify-center gap-3">
+
+<a href="{% url 'edit_student' student.id %}"
+class="bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600 transition">
+Edit
+</a>
+
+<a href="{% url 'delete_student' student.id %}"
+class="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600 transition">
+Delete
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- Add Button -->
+
+<div class="text-center mt-12">
+
+<a href="{% url 'add_student' %}"
+class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl shadow-lg text-lg transition">
++ Add Student
+</a>
+
+</div>
+
+</body>
+</html>
